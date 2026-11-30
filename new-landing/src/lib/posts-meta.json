@@ -1,9 +1,9 @@
 [
   {
     "id": "ai-visibility-one-run-is-noise",
-    "title": "Your AI Visibility Number Can Jump 37 Points While Nothing Changes",
-    "excerpt": "We asked 96 buyer questions every day for two months on nine AI answer engines. A single answer gives the wrong picture 1 time in 8. A daily visibility number can move by 37 points while nothing real changes.",
-    "description": "A study of 32,977 AI conversations: how much brand visibility changes from one run to the next, how many answers you need before you can trust a number, and why a sliding window with confidence intervals beats a daily number.",
+    "title": "Your AI Visibility Number Can Jump 29 Points Overnight. Most of It Is Noise.",
+    "excerpt": "We asked 28 buyer questions every day for two months on ChatGPT, Google AI Mode and Perplexity. A single answer gives the wrong picture 1 time in 5. The daily visibility number jumps by up to 29 points. A number with a confidence interval moves by less than 5.",
+    "description": "A study of 5,035 AI conversations: how much brand visibility changes from one answer to the next, how many answers a reliable number needs, and why Genezio reports each visibility number with a confidence interval.",
     "category": "AI Research",
     "postType": "research",
     "readTime": "9 min read",
@@ -12,7 +12,7 @@
     "author": "Cristi Miloiu",
     "metaOgImage": "https://genezio.com/images/ai-visibility-one-run-is-noise.webp",
     "metaOgUrl": "https://genezio.com/research/ai-visibility-one-run-is-noise/",
-    "metaTitle": "AI Visibility Is Noisy: Daily Numbers Jump 37 Points (32,977 Chats)",
+    "metaTitle": "AI Visibility Is Noisy: Why You Need Confidence Intervals",
     "tags": [
       "AI Research",
       "AI Visibility",
