@@ -1,5 +1,27 @@
 [
   {
+    "id": "ai-visibility-one-run-is-noise",
+    "title": "Your AI Visibility Number Can Jump 37 Points While Nothing Changes",
+    "excerpt": "We asked 96 buyer questions every day for two months on nine AI answer engines. A single answer gives the wrong picture 1 time in 8. A daily visibility number can move by 37 points while nothing real changes.",
+    "description": "A study of 32,977 AI conversations: how much brand visibility changes from one run to the next, how many answers you need before you can trust a number, and why a sliding window with confidence intervals beats a daily number.",
+    "category": "AI Research",
+    "postType": "research",
+    "readTime": "9 min read",
+    "date": "November 30, 2026",
+    "timestamp": 1795996800000,
+    "author": "Cristi Miloiu",
+    "metaOgImage": "https://genezio.com/images/ai-visibility-one-run-is-noise.webp",
+    "metaOgUrl": "https://genezio.com/research/ai-visibility-one-run-is-noise/",
+    "metaTitle": "AI Visibility Is Noisy: Daily Numbers Jump 37 Points (32,977 Chats)",
+    "tags": [
+      "AI Research",
+      "AI Visibility",
+      "Confidence Intervals",
+      "ChatGPT",
+      "Perplexity"
+    ]
+  },
+  {
     "id": "gpt-6-2-chatgpt-searches-less",
     "title": "GPT-6.2 Gives Your Brand Fewer Chances to Show Up in ChatGPT",
     "excerpt": "On November 24, paid ChatGPT accounts moved to GPT-6.2. Overnight, the share of answers built on a single web search doubled, from 21% to 43%. Free accounts did not change.",
