@@ -1,5 +1,5 @@
 ---
-title: "How Much of Your AI Visibility Number Is Noise? The Statistics, Checked on 29,687 Answers"
+title: "How Much of Your AI Visibility Number Is Noise?"
 metaTitle: "How Much of Your AI Visibility Is Noise? A Study of 29,687 Answers"
 type: research
 date: 2026-11-30
