@@ -72,9 +72,9 @@ The sportswear brand is more stable because it is more dominant: it is in every 
 
 This is the rule that matters most. A visibility number is an average of yes-or-no answers, and the noise of an average depends on how many answers go into it.
 
-![Fewer answers, more noise: with 28 answers per day the daily number moves by ±18 to ±21 points, with 87 answers per day by ±6 to ±9 points; both are under the limit for pure noise](/images/ai-visibility-one-run-is-noise-sample-size.webp)
+![Fewer answers, more noise: with 28 answers per day the daily number moves by ±18 to ±21 points, with 87 answers per day by ±6 to ±9 points](/images/ai-visibility-one-run-is-noise-sample-size.webp)
 
-The bank has 28 scenarios, thus 28 answers per day on each engine. In 9 days out of 10, its daily number moved by up to 18 to 21 points from the day before. The sportswear brand has about 87 answers per day on each engine. Its daily number moved by up to 6 to 9 points. Both are where statistics says pure noise must be.
+The bank has 28 scenarios, thus 28 answers per day on each engine. In 9 days out of 10, its daily number moved by up to 18 to 21 points from the day before. The sportswear brand has about 87 answers per day on each engine. Its daily number moved by up to 6 to 9 points. Three times more answers, less than half of the noise. Both values are what statistics predicts for pure noise.
 
 We also compared the size of the daily changes with the size that pure noise predicts. For the bank, noise explains all of the daily movement in Google AI Mode, 79% in ChatGPT and 75% in Perplexity. The rest is real change, and you cannot see it in a daily number.
 
@@ -205,7 +205,7 @@ This section is for the analysts who want to check our work.
 
 **Noise share.** For each engine, we compared the variance of the day-to-day change of the brand number with the variance that independent answers give, 2 · Σ p(1−p) / N², where p is the rate of each pair and N the number of scenarios. The ratio of observed to predicted is 0.99 for Google AI Mode, 1.26 for ChatGPT and 1.33 for Perplexity.
 
-**Smallest change that is not noise.** z · √(2 · p(1−p) / n), with z = 1.645 and p = 0.5. This is an upper limit: when scenarios have different rates, the real noise is lower, as the chart shows.
+**Smallest change that is not noise.** z · √(2 · p(1−p) / n), with z = 1.645 and p = 0.5. This is an upper limit: when scenarios have different rates, the real noise is lower, as the measured values show.
 
 **Sampling tests.** We drew 200 random samples of k answers per pair, with replacement, and compared each sample rate with the rate of the pair.
 
