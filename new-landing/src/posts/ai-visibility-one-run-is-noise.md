@@ -1,5 +1,5 @@
 ---
-title: "How Much of Your AI Visibility Number Is Noise? We Measured It."
+title: "How Much of Your AI Visibility Number Is Noise? The Statistics, Checked on 29,687 Answers"
 metaTitle: "How Much of Your AI Visibility Is Noise? A Study of 29,687 Answers"
 type: research
 date: 2026-11-30
@@ -30,7 +30,7 @@ url: /research/ai-visibility-one-run-is-noise/
 
 You open your AI visibility dashboard on Monday. ChatGPT visibility is 75%. On Tuesday it is 61%. Did you lose something, or is that noise? Do you tell your manager? Do you change the content?
 
-Most teams cannot answer, because the number comes with no measure of how sure it is. We measured it. We took every answer that three AI answer engines gave to 28 buyer questions about one brand, each day for two months. **The daily visibility number in ChatGPT moved between 39% and 89%. Between 75% and 100% of its day-to-day movement was sampling noise.** Under that noise there was a real change, and the daily number could not show it.
+Most teams cannot answer, because the number comes with no measure of how sure it is. Statistics has the answer, and we checked it on real data. We took every answer that three AI answer engines gave to 28 buyer questions about one brand, each day for two months. **The daily visibility number in ChatGPT moved between 39% and 89%. Between 75% and 100% of its day-to-day movement was sampling noise.** Under that noise there was a real change, and the daily number could not show it.
 
 This study gives you the size of the noise, the rule that connects it to the number of answers, and a way to report and compare visibility numbers that holds up. You can open the same data in our [live brand report](https://app.genezio.ai/brand-report/49/Natwest?demo=account).
 
