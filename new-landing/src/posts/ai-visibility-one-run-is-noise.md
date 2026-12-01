@@ -137,6 +137,8 @@ The window adapts to the question:
 
 In this study, the median window was 15 days. For one scenario, the interval is up to 30 points wide. When the 28 scenarios of the bank are combined, the interval of the brand number is about 6 points wide, or ±3 points. That is the green band in the charts.
 
+Going so far back in time is not ideal: the older the answers in the window, the later the number shows a change. The other option is to run more conversations per day. Two runs per day give the same number of answers in half the days.
+
 Here is the change from one day to the next for the bank, with the same answers, reported in three ways:
 
 | Answer engine | Daily number: typical, biggest | 7-day average: typical, biggest | Genezio window: typical, biggest |
