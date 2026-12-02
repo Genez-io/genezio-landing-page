@@ -1,5 +1,27 @@
 [
   {
+    "id": "ai-visibility-one-run-is-noise",
+    "title": "How Much of Your AI Visibility Number Is Noise?",
+    "excerpt": "With 28 prompts per day, a brand's visibility in ChatGPT moved between 39% and 89%, and 75% to 100% of that movement was sampling noise. Here is how to report an AI visibility number, and how to know when a change is real.",
+    "description": "A study of 29,687 AI answers on two brands: how much brand visibility changes from one answer to the next, how the noise depends on the number of answers, and how to report and compare visibility with confidence intervals.",
+    "category": "AI Research",
+    "postType": "research",
+    "readTime": "11 min read",
+    "date": "December 2, 2026",
+    "timestamp": 1796169600000,
+    "author": "Cristi Miloiu",
+    "metaOgImage": "https://genezio.com/images/ai-visibility-one-run-is-noise.webp",
+    "metaOgUrl": "https://genezio.com/research/ai-visibility-one-run-is-noise/",
+    "metaTitle": "How Much of Your AI Visibility Is Noise? A Study of 29,687 Answers",
+    "tags": [
+      "AI Research",
+      "AI Visibility",
+      "Confidence Intervals",
+      "ChatGPT",
+      "Perplexity"
+    ]
+  },
+  {
     "id": "gpt-6-2-chatgpt-searches-less",
     "title": "GPT-6.2 Gives Your Brand Fewer Chances to Show Up in ChatGPT",
     "excerpt": "On November 24, paid ChatGPT accounts moved to GPT-6.2. Overnight, the share of answers built on a single web search doubled, from 21% to 43%. Free accounts did not change.",
