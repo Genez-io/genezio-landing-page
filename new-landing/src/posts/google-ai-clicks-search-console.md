@@ -1,6 +1,6 @@
 ---
-title: "Google Gave Us AI Clicks. Here’s What GSC Still Won’t Tell You"
-metaTitle: "Google Gave Us AI Clicks. Here’s What GSC Still Won’t Tell You"
+title: "Google gave us AI clicks. Here’s what GSC still won’t tell you"
+metaTitle: "Google gave us AI clicks. Here’s what GSC still won’t tell you"
 date: 2026-12-03
 tags:
   - AI Search

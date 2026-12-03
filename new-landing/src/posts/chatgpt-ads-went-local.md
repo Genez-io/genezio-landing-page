@@ -1,6 +1,6 @@
 ---
-title: "ChatGPT Ads Went Local. Measurement Didn't."
-metaTitle: "ChatGPT Ads Went Local. Measurement Didn't."
+title: "ChatGPT ads went local. Measurement didn't."
+metaTitle: "ChatGPT ads went local. Measurement didn't."
 date: 2026-11-20
 tags:
   - ChatGPT Ads
