@@ -49,10 +49,6 @@ What stands out for enterprise brands is the framing. Google no longer describes
 
 When you open the new report, the average CTR is the least useful number. The page-level view says more, because it shows which content AI answers use as a source and which content they replace.
 
-![Search Console Generative AI features report for genezio.com: 151 clicks, 20.7k impressions, 0.7% CTR over three months](/images/google-ai-clicks-search-console-gsc-generative-ai-report.webp)
-
-*The Generative AI features report for genezio.com, September 2 to December 1, 2026.*
-
 Two patterns are worth looking for:
 
 - **Pages AI answers use but rarely send traffic to.** High impressions, very low CTR. The answer already summarizes what the page says, so few people need to open it. Explainers and how-to content usually land here. On genezio.com, our article on [content types that drive LLM mentions](https://genezio.com/blog/content-types-that-drive-llm-mentions/) was linked almost as often as the homepage, with a CTR of 0.2%. That isn’t failure. It’s the brand being heard without the click, as long as the answer still names you.
