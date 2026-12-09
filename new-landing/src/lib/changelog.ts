@@ -76,6 +76,45 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    slug: "dec-2026-perception-roles-content-versions",
+    date: "2026-12-09",
+    precision: "day",
+    title: "See which perceptions win or lose you buyers, prove that your Content Analysis advice was done, and more",
+    summary:
+      "You knew what AI said about you, but not which claims sent buyers to a rival. You also could not prove that your team made the changes that the advice asked for. Now you see which claims win or lose you the sale, and you check each page against its advice.",
+    tags: ["New", "Improved", "API"],
+    highlights: [
+      {
+        title: "See which perceptions make AI choose you, and which send buyers to a rival",
+        description:
+          "For each claim that AI makes about your brand, you now see how often an answer uses it as a reason to choose you, as a reason to pass, or only as background, and how sure the AI sounds. You start with the claims that cost you recommendations, and with the doubtful claims that your content can change.",
+      },
+      {
+        title: "Prove that your team did the Content Analysis advice on a page",
+        description:
+          "After you change a page, Content Analysis measures it again and marks each piece of its first advice as done, partly done, or not done. You show the progress of a page with numbers before you publish it again or report to a stakeholder.",
+        link: { label: "Content Analysis", href: "/content-analysis/" },
+      },
+      {
+        title: "Get Content Hub articles that use your own facts and house rules",
+        description:
+          "The Content Hub writer looks up your products, prices and policies in your Knowledge Base, and applies the writing rules of your brand that fit each brief. You paste fewer facts into the chat and correct fewer drafts.",
+        link: { label: "Content Hub", href: "/content-hub/" },
+      },
+      {
+        title: "Let Geo routines act in the tools that your team uses",
+        description:
+          "A Geo routine can now use the tools that you connect, for example to post its report in Slack, and you choose what each routine is allowed to change. The findings reach your team where it works, and nobody copies them by hand.",
+      },
+    ],
+    otherUpdates: [
+      "Invite your whole team or a client group in one step, with a different role and brand access for each person.",
+      "Each question that Genezio asks AI now opens with what your buyer tells AI about themselves, thus the answers that you track are closer to those that your real buyers get.",
+      "Your own programs can read the numbers of each custom answer engine of your brand apart from the standard engine, through the new version of the Genezio API.",
+    ],
+  },
+
+  {
     slug: "nov-2026-content-analysis-brand-roles",
     date: "2026-11-24",
     precision: "day",
