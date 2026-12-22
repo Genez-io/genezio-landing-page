@@ -76,6 +76,37 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    slug: "dec-2026-ai-readability-own-data",
+    date: "2026-12-22",
+    precision: "day",
+    title: "Find what stops AI from quoting your site with AI readability, build personas and topics from your own data, and more",
+    summary:
+      "You can write the best page in your market and still lose the answer, because AI cannot open it, find it or quote it. Now you know which pages have that problem and who on your team can solve it. You also track what your real audience looks for, and you keep your data behind a safer sign-in.",
+    tags: ["New", "Improved", "Integrations"],
+    highlights: [
+      {
+        title: "Find the pages that AI cannot read or quote, with AI readability",
+        description:
+          "You see which pages of your site AI engines cannot open, find or quote, which problems to solve first, and if each one is work for your developers or for your content team. You hand over a list that is ready for their backlog, thus the content that you already paid for gets its chance to appear in the answers.",
+      },
+      {
+        title: "Build the personas and topics that you track in Genezio from your own search and visitor data",
+        description:
+          "When Genezio suggests personas, topics and questions, it can now start from the searches that bring people to your site, the visitors that you really have, and the marketing tools that you choose to include. You measure your brand on the demand that you already see, and you spend less time on research before you start.",
+      },
+      {
+        title: "Protect your Genezio account with two-factor sign-in",
+        description:
+          "A stolen password is no longer enough to open your brand and client data, because each person can add a second step to their sign-in. An account owner can make it mandatory for the team and see who still has to turn it on, thus you can meet the security policy of your company or of your clients.",
+      },
+    ],
+    otherUpdates: [
+      "Your Knowledge Base picks up the changes on your website each month, thus nobody has to remember to update it.",
+      "See if your older AI answers also gave buyers a reason to choose you or to pass, thus you can judge a claim about your brand over a longer time.",
+    ],
+  },
+
+  {
     slug: "dec-2026-perception-roles-content-versions",
     date: "2026-12-09",
     precision: "day",
