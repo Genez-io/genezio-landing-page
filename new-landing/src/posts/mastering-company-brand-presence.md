@@ -130,4 +130,4 @@ By harnessing {{< external-link link="https://genezio.com/conversational-brand-p
 
 ### Take Action Today
 
-Discover your brand’s current AI presence, understand competitive dynamics, and unlock the precise actions needed to win with AI-driven audiences. {{< external-link link="https://app.genezio.ai/sign-up" >}}Sign up with Genezio{{< /external-link >}} to start your AI visibility audit and lead the future of brand presence.
+Discover your brand’s current AI presence, understand competitive dynamics, and unlock the precise actions needed to win with AI-driven audiences. {{< external-link link="https://genezio.com/contact-sales/" >}}Book a Genezio demo{{< /external-link >}} to start your AI visibility audit and lead the future of brand presence.
