@@ -493,14 +493,6 @@ export function GenezioHeader() {
 
         {/* CTA Buttons */}
         <div className="hidden md:flex items-center gap-3">
-          <a href="https://app.genezio.ai/sign-in">
-            <Button
-              variant="outline"
-              className="border-white/20 bg-transparent text-white hover:bg-white/10 hover:text-white text-sm font-semibold px-6 rounded-xl transition-all"
-            >
-              Sign in
-            </Button>
-          </a>
           <Button
             className="bg-emerald-400 hover:bg-emerald-300 text-black text-sm font-semibold px-6 rounded-xl transition-all"
             onClick={() =>

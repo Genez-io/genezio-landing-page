@@ -190,7 +190,7 @@ If you ask the differentiating questions of any platform, you'll quickly separat
 
 ## Getting Started With Genezio
 
-**Sign up.** Configure your brand profile, core prompts, personas, and competitor set. The signup process establishes your baseline monitoring within hours. Visit [app.genezio.ai/sign-up](https://app.genezio.ai/sign-up).
+**Get a demo.** Configure your brand profile, core prompts, personas, and competitor set. Onboarding establishes your baseline monitoring within hours. [Book a Genezio demo](https://genezio.com/contact-sales/).
 
 **Run your baseline.** Within 24 to 48 hours, you'll have visibility into your current recommendation rate, mention rate, competitive position by persona, citation sources, multi-turn outcomes, and any low-relevance prompts that need triage.
 
