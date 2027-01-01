@@ -10,6 +10,9 @@
 // must be valid for Resend and for Slack before it goes to them: a value that
 // they refuse loses the notification, and only the log holds the lead.
 
+const fs = require("node:fs");
+const path = require("node:path");
+
 const DEFAULT_RECIPIENTS = ["paula@genez.io", "andra.patru@genezio.com"];
 
 const FREE_EMAIL_DOMAINS = new Set([
@@ -19,6 +22,19 @@ const FREE_EMAIL_DOMAINS = new Set([
   "protonmail.com", "gmx.com", "gmx.net", "mail.com", "yandex.com", "yandex.ru",
   "zoho.com", "pm.me", "hey.com", "fastmail.com", "tutanota.com", "qq.com",
   "163.com", "126.com", "web.de", "orange.fr", "free.fr",
+]);
+
+// The same list as genezio-code (apps/api/utils/disposable_email_domains.txt), a
+// copy of the public list (CC0) at commit a7b03dbc9bcd. To refresh it, replace
+// the file: https://github.com/disposable-email-domains/disposable-email-domains
+// The names below are our additions to the public list.
+const DISPOSABLE_EMAIL_DOMAINS = new Set([
+  "pippoc.com", "virgilian.com", "elafans.com", "lnovic.com", "forexzig.com",
+  "necub.com", "noihse.com", "tempbinbox.xyz", "33mail.com", "burnermail.io",
+  "mail-temp.com", "mailtemp.net", "minutemail.com", "spamgourmet.com",
+  "temp-mail.io", "tempmail.com", "tempmail.dev", "tempmail.net",
+  "throwaway.email",
+  ...fs.readFileSync(path.join(__dirname, "_disposable_email_domains.txt"), "utf8").split(/\s+/),
 ]);
 
 // One @, no space, and a dot in the domain. Resend refuses a `reply_to` such
@@ -48,7 +64,7 @@ function isWorkEmail(email) {
   const value = String(email).trim();
   if (!isEmail(value)) return false;
   const domain = value.slice(value.lastIndexOf("@") + 1).toLowerCase();
-  return !FREE_EMAIL_DOMAINS.has(domain);
+  return !FREE_EMAIL_DOMAINS.has(domain) && !DISPOSABLE_EMAIL_DOMAINS.has(domain);
 }
 
 /** Trim and cap a free-text field, thus one submission cannot flood Slack or the email. */

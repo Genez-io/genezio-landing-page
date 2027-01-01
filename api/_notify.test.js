@@ -1,7 +1,7 @@
 // Run: node --test api/_notify.test.js
 const test = require("node:test");
 const assert = require("node:assert");
-const { clean, defang, isEmail, publicHost } = require("./_notify");
+const { clean, defang, isEmail, isWorkEmail, publicHost } = require("./_notify");
 
 test("publicHost keeps only a public host name", () => {
   for (const [value, host] of [
@@ -22,6 +22,12 @@ test("isEmail refuses an address that holds a link", () => {
   for (const value of ["jane.doe+x@acme.co.uk", "jane@bücher.de"]) assert.ok(isEmail(value), value);
   for (const value of ["a@evil.com/login", "evil.com/x@acme.com", "a@evil.com?x=1", "a@b@acme.com"])
     assert.ok(!isEmail(value), value);
+});
+
+test("isWorkEmail refuses a free or a disposable address", () => {
+  assert.ok(isWorkEmail("jane@acme.com"));
+  for (const value of ["a@gmail.com", "a@0-mail.com", "a@Mailinator.com", "a@pippoc.com"])
+    assert.ok(!isWorkEmail(value), value);
 });
 
 test("defang leaves no link, and normal text stays the same", () => {
