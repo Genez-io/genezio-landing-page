@@ -11,6 +11,7 @@
 
 const {
   clean,
+  defang,
   isWorkEmail,
   recipients,
   sendEmail,
@@ -18,6 +19,9 @@ const {
   slackField,
   slackSection,
 } = require("./_notify");
+
+// A field of one line. A newline can imitate a second field in Slack.
+const line = (value, maxLength) => clean(value, maxLength).replace(/\s+/g, " ");
 
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
@@ -32,13 +36,13 @@ module.exports = async function handler(req, res) {
   body = body || {};
 
   const submission = {
-    firstName: clean(body.firstName, 100),
-    lastName: clean(body.lastName, 100),
+    firstName: line(body.firstName, 100),
+    lastName: line(body.lastName, 100),
     email: clean(body.email, 200),
-    companyName: clean(body.companyName, 200),
-    companyRevenue: clean(body.companyRevenue, 100),
-    phone: clean(body.phone, 40),
-    heardAbout: clean(body.heardAbout, 100),
+    companyName: line(body.companyName, 200),
+    companyRevenue: line(body.companyRevenue, 100),
+    phone: line(body.phone, 40),
+    heardAbout: line(body.heardAbout, 100),
     message: clean(body.message, 4000),
   };
 
@@ -63,11 +67,18 @@ module.exports = async function handler(req, res) {
   // Record the submission in the function logs (queryable in Vercel).
   console.log("[contact-sales] submission", JSON.stringify({ ...submission, submittedAt }));
 
+  // The log keeps the text as sent. The team gets it with no link to click. The
+  // email address stays as it is: isWorkEmail made sure that it is only that.
+  const lead = { submittedAt };
+  for (const [key, value] of Object.entries(submission)) {
+    lead[key] = key === "email" ? value : defang(value);
+  }
+
   // Fire email and Slack notifications independently and best-effort: the
   // visitor always gets a success response as long as the submission is recorded.
   await Promise.allSettled([
-    emailTeam({ ...submission, submittedAt }),
-    postToSlack({ ...submission, submittedAt }),
+    emailTeam(lead),
+    postToSlack(lead),
   ]);
 
   return res.status(200).json({ ok: true });

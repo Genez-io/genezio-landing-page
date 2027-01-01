@@ -23,7 +23,16 @@ const FREE_EMAIL_DOMAINS = new Set([
 
 // One @, no space, and a dot in the domain. Resend refuses a `reply_to` such
 // as "john smith@acme.com" or "a@b@acme.com", and then it sends no email.
-const EMAIL_SYNTAX = /^[^\s@<>(),;:"[\]\\]+@[^\s@<>(),;:"[\]\\]+\.[^\s@<>(),;:"[\]\\]+$/;
+// No "/", "?", "#" or "|": Slack shows "a@evil.com/login" as a link to a page.
+const EMAIL_SYNTAX = /^[^\s@<>(),;:"[\]\\/?#|]+@[\p{L}\p{N}-]+(\.[\p{L}\p{N}-]+)+$/u;
+
+// A public host name. The last label has no digits, thus an IP address fails.
+const PUBLIC_HOST = /^([a-z0-9_-]+\.)+([a-z]{2,63}|xn--[a-z0-9-]+)$/;
+const PRIVATE_HOST = /\.(local|localhost|internal|intranet|lan|home|corp|arpa|test|invalid)$/;
+
+// Control characters (but not tab and newline), and the invisible and
+// bidirectional characters that can hide or reverse a part of a link.
+const HIDDEN_CHARS = /[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u200b\u200e\u200f\u202a-\u202e\u2060\u2066-\u2069\ufeff]/g;
 
 // The limits of Slack for a text object. Slack refuses the whole message when
 // one text is longer.
@@ -45,8 +54,30 @@ function isWorkEmail(email) {
 /** Trim and cap a free-text field, thus one submission cannot flood Slack or the email. */
 function clean(value, maxLength) {
   return String(value == null ? "" : value)
+    .replace(HIDDEN_CHARS, "")
     .trim()
     .slice(0, maxLength);
+}
+
+/**
+ * The host name of a website that a visitor gives, or null if it is not a
+ * public one. The path, the query and the port are dropped. A URL with a user
+ * name ("https://genezio.com@evil.com") is refused.
+ */
+function publicHost(value) {
+  try {
+    const url = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(value) ? value : `https://${value}`);
+    if (!/^https?:$/.test(url.protocol) || url.username || url.password) return null;
+    const host = url.hostname;
+    return PUBLIC_HOST.test(host) && !PRIVATE_HOST.test(host) ? host : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Free text with no link to click: "https://evil.com" becomes "https[:]//evil[.]com". */
+function defang(text) {
+  return text.replace(/:\/\//g, "[:]//").replace(/\.(?=[\p{L}\p{N}-]*\p{L})/gu, "[.]");
 }
 
 function escapeHtml(s) {
@@ -144,7 +175,13 @@ async function sendSlack({ tag, webhook, webhookName, text, blocks }) {
     const resp = await fetch(webhook, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text: slackText(text, SLACK_SECTION_MAX), blocks }),
+      // No unfurl: Slack must not get the page of a link that a visitor gives.
+      body: JSON.stringify({
+        text: slackText(text, SLACK_SECTION_MAX),
+        blocks,
+        unfurl_links: false,
+        unfurl_media: false,
+      }),
     });
     if (!resp.ok) {
       const detail = await resp.text().catch(() => "");
@@ -157,8 +194,10 @@ async function sendSlack({ tag, webhook, webhookName, text, blocks }) {
 
 module.exports = {
   clean,
+  defang,
   isEmail,
   isWorkEmail,
+  publicHost,
   recipients,
   sendEmail,
   sendSlack,

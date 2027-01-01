@@ -13,6 +13,7 @@
 const {
   clean,
   isWorkEmail,
+  publicHost,
   recipients,
   sendEmail,
   sendSlack,
@@ -32,11 +33,16 @@ module.exports = async function handler(req, res) {
   body = body || {};
   // The same caps as /api/contact-sales. A longer value goes over the limits
   // of Slack and of the subject of an email.
-  const domain = clean(body.domain, 200);
+  const website = clean(body.domain, 200);
   const email = clean(body.email, 200);
 
-  if (!domain || !email) {
+  if (!website || !email) {
     return res.status(400).json({ error: "Please enter your website and work email." });
+  }
+  // Only the host name goes on: no path, no script, no internal address.
+  const domain = publicHost(website);
+  if (!domain) {
+    return res.status(422).json({ error: "Please enter a valid website, like yourcompany.com." });
   }
   if (!isWorkEmail(email)) {
     return res.status(422).json({
